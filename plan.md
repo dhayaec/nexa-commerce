@@ -14,7 +14,7 @@ Rather than building several disconnected tutorials, build one coherent product 
 
 **Suggested positioning after completing the project:**
 
-> Senior Full Stack Engineer | React, Next.js, Node.js, TypeScript, Python & AI Agents
+> Senior Full Stack Engineer | React, Next.js, Node.js, TypeScript, TypeScript & AI Agents
 
 ---
 
@@ -103,7 +103,7 @@ Choose stable, mutually compatible versions when implementation begins. Do not u
 | Search / retrieval | PostgreSQL full-text search and pgvector |
 | AI integration | OpenAI API or another swappable LLM provider |
 | AI orchestration | LangGraph, introduced after basic tool calling |
-| AI service | Python, FastAPI, Pydantic |
+| AI service | Node.js, Express, TypeScript |
 | RAG | Embeddings, chunking, retrieval, evaluation |
 | Agent interoperability | MCP server and client |
 | Authentication | Secure session or JWT-based auth, OAuth where needed |
@@ -152,7 +152,7 @@ Choose stable, mutually compatible versions when implementation begins. Do not u
                                   |
                     +-------------+-------------+
                     |                           |
-               Python AI API                MCP Server
+               Node/TS AI API                MCP Server
                FastAPI                       Tools
                     |                           |
              LLM / Embeddings             Approved API calls

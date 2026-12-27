@@ -53,6 +53,7 @@ model Product {
   orderItems        OrderItem[]
   cartItems         CartItem[]
   wishlistItems     WishlistItem[]
+  knowledge         ProductKnowledge[]
 }
 
 model ProductVariant {
@@ -126,4 +127,13 @@ model WishlistItem {
   product   Product  @relation(fields: [productId], references: [id])
 
   @@unique([userId, productId])
+}
+
+model ProductKnowledge {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  chunk      String
+  embedding  Unsupported("vector(1536)")?
+  createdAt  DateTime @default(now())
 }
