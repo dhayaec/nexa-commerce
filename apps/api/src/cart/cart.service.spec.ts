@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { CartService } from './cart.service';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -8,7 +9,7 @@ describe('CartService', () => {
     cart: { findUnique: jest.fn(), create: jest.fn() },
     product: { findUnique: jest.fn() },
     productVariant: { findUnique: jest.fn() },
-    cartItem: { findFirst: jest.fn(), create: jest.fn(), update: jest.fn(), delete: jest.fn(), deleteMany: jest.fn() },
+    cartItem: { findFirst: jest.fn(), update: jest.fn(), create: jest.fn(), delete: jest.fn(), deleteMany: jest.fn() },
   };
 
   beforeEach(async () => {
@@ -21,27 +22,48 @@ describe('CartService', () => {
 
   it('should be defined', () => expect(service).toBeDefined());
 
-  it('getOrCreateCart creates when missing', async () => {
+  it('getOrCreateCart returns existing cart', async () => {
+    prisma.cart.findUnique.mockResolvedValue({ id: 'c1', items: [] });
+    const res = await service.getOrCreateCart('u1');
+    expect(res.id).toBe('c1');
+  });
+
+  it('getOrCreateCart creates cart when missing', async () => {
     prisma.cart.findUnique.mockResolvedValue(null);
-    prisma.cart.create.mockResolvedValue({ id: 'c1', userId: 'u1', items: [] });
-    const cart = await service.getOrCreateCart('u1');
-    expect(cart.id).toBe('c1');
-    expect(prisma.cart.create).toHaveBeenCalled();
+    prisma.cart.create.mockResolvedValue({ id: 'c2', items: [] });
+    const res = await service.getOrCreateCart('u1');
+    expect(res.id).toBe('c2');
   });
 
-  it('getCart returns existing cart', async () => {
-    prisma.cart.findUnique.mockResolvedValue({ id: 'c1', userId: 'u1', items: [] });
-    const cart = await service.getCart('u1');
-    expect(cart.id).toBe('c1');
-  });
-
-  it('addItem throws when product not found', async () => {
+  it('addItem throws NotFoundException for missing product', async () => {
     prisma.product.findUnique.mockResolvedValue(null);
-    await expect(service.addItem({ userId: 'u1', productId: 'p1', quantity: 1 })).rejects.toThrow();
+    await expect(service.addItem({ userId: 'u1', productId: 'p1' })).rejects.toThrow(NotFoundException);
   });
 
-  it('addItem throws when variant required', async () => {
+  it('addItem throws NotFoundException for missing variant', async () => {
+    prisma.product.findUnique.mockResolvedValue({ id: 'p1', isActive: true, variants: [] });
+    prisma.productVariant.findUnique.mockResolvedValue(null);
+    await expect(service.addItem({ userId: 'u1', productId: 'p1', variantId: 'v1' })).rejects.toThrow(NotFoundException);
+  });
+
+  it('addItem throws BadRequestException for insufficient stock', async () => {
+    prisma.product.findUnique.mockResolvedValue({ id: 'p1', isActive: true, variants: [] });
+    prisma.productVariant.findUnique.mockResolvedValue({ id: 'v1', productId: 'p1', stock: 0 });
+    await expect(service.addItem({ userId: 'u1', productId: 'p1', variantId: 'v1', quantity: 2 })).rejects.toThrow(BadRequestException);
+  });
+
+  it('addItem throws BadRequestException when variant required', async () => {
     prisma.product.findUnique.mockResolvedValue({ id: 'p1', isActive: true, variants: [{ id: 'v1' }] });
-    await expect(service.addItem({ userId: 'u1', productId: 'p1', quantity: 1 })).rejects.toThrow();
+    await expect(service.addItem({ userId: 'u1', productId: 'p1' })).rejects.toThrow(BadRequestException);
+  });
+
+  it('removeItem throws NotFoundException when cart missing', async () => {
+    prisma.cart.findUnique.mockResolvedValue(null);
+    await expect(service.removeItem('u1', 'i1')).rejects.toThrow(NotFoundException);
+  });
+
+  it('clearCart throws NotFoundException when cart missing', async () => {
+    prisma.cart.findUnique.mockResolvedValue(null);
+    await expect(service.clearCart('u1')).rejects.toThrow(NotFoundException);
   });
 });
