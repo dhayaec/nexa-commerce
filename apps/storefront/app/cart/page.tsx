@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { getCart, removeCartItem, clearCart, type CartItem } from "@/lib/api";
 import { useAuth } from "@/contexts/auth-context";
 import Link from "next/link";
+
 export default function CartPage() {
   const { token } = useAuth();
   const [cart, setCart] = useState<{
@@ -76,11 +78,15 @@ export default function CartPage() {
                 key={item.id}
                 className="flex items-center gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6"
               >
-                <img
-                  src={item.product.image}
-                  alt={item.product.name}
-                  className="w-24 h-24 object-cover rounded-lg bg-zinc-100 dark:bg-zinc-800"
-                />
+                <div className="relative w-24 h-24">
+                  <Image
+                    fill
+                    src={item.product.image}
+                    alt={item.product.name}
+                    className="object-cover rounded-lg bg-zinc-100 dark:bg-zinc-800"
+                    sizes="72px"
+                  />
+                </div>
                 <div className="flex-1">
                   <h3 className="font-semibold">{item.product.name}</h3>
                   {item.variant && (

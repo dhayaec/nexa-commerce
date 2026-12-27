@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Product } from "@/types/product";
 import { addToCart } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -40,11 +41,13 @@ export function ProductDetail({ product }: { product: Product }) {
         ← Back to products
       </Link>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        <div>
-          <img
+        <div className="relative">
+          <Image
+            fill
             src={product.image}
             alt={product.name}
-            className="w-full aspect-4/5 object-cover rounded-xl bg-zinc-100 dark:bg-zinc-800"
+            className="rounded-xl object-cover bg-zinc-100 dark:bg-zinc-800"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
         <div className="flex flex-col gap-4">
