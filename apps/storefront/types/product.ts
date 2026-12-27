@@ -17,3 +17,40 @@ export type Product = {
   reviewCount: number;
   variants: ProductVariant[];
 };
+
+export type Category = {
+  id: string;
+  name: string;
+  slug: string;
+};
+
+export type OrderItem = {
+  id: string;
+  productId: string;
+  variantId: string | null;
+  quantity: number;
+  unitPrice: number;
+  product: {
+    id: string;
+    name: string;
+    price: number;
+    image: string;
+  };
+  variant: {
+    id: string;
+    name: string;
+    price: number;
+    stock: number;
+  } | null;
+};
+
+export type Order = {
+  id: string;
+  userId: string;
+  status: string;
+  total: number;
+  currency: string;
+  createdAt: string;
+  updatedAt: string;
+  items: OrderItem[];
+};

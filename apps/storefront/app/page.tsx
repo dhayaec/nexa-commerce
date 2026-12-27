@@ -1,9 +1,33 @@
 import Link from "next/link";
-import { products } from "@/data/products";
+import { listProducts } from "@/lib/api";
 import { ProductCard } from "@/components/product-card";
+import type { Product } from "@/types/product";
 
-export default function Home() {
-  const featured = products.slice(0, 3);
+export default async function Home() {
+  let products: Product[] = [];
+  try {
+    const { items } = await listProducts({ pageSize: 3 });
+    products = items.map((p) => ({
+      id: p.id,
+      name: p.name,
+      description: p.description,
+      price: Number(p.price),
+      currency: p.currency as "INR",
+      image: p.image,
+      category: p.category.name,
+      rating: Number(p.rating),
+      reviewCount: p.reviewCount,
+      variants: p.variants.map((v) => ({
+        id: v.id,
+        name: v.name,
+        price: Number(v.price),
+        stock: v.stock,
+      })),
+    }));
+  } catch {
+    products = [];
+  }
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">
       <div className="mb-10">
@@ -20,7 +44,7 @@ export default function Home() {
       </div>
       <h2 className="mb-4 text-2xl font-semibold">Featured products</h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((p) => (
+        {products.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
       </div>
