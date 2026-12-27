@@ -5,6 +5,8 @@
   "version": "0.1.0",
   "scripts": {
     "dev:storefront": "pnpm --filter storefront dev",
+    "start": "concurrently \"pnpm --filter api start:prod\" \"pnpm --filter storefront start\"",
+    "build": "pnpm --filter api build && pnpm --filter storefront build",
     "build:storefront": "pnpm --filter storefront build",
     "dev:api": "pnpm --filter api start:dev",
     "build:api": "pnpm --filter api build",
@@ -15,6 +17,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "concurrently": "^10.1.0",
     "prettier": "^3.3.3"
   },
   "engines": {

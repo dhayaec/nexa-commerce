@@ -7,36 +7,49 @@ export function Header() {
   const { token, logout } = useAuth();
 
   return (
-    <header className="border-b border-black/8 dark:border-white/14">
+    <header className="sticky top-0 z-40 border-b border-black/8 bg-white/80 backdrop-blur dark:border-white/14 dark:bg-zinc-950/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="text-xl font-bold tracking-tight">
+        <Link
+          href="/"
+          className="text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white rounded-md px-1"
+        >
           NexaCommerce
         </Link>
-        <nav className="flex gap-6 text-sm">
-          <Link href="/products" className="hover:underline">
+        <nav className="flex items-center gap-1 text-sm">
+          <Link
+            href="/products"
+            className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+          >
             Products
           </Link>
-          <Link href="/cart" className="hover:underline">
+          <Link
+            href="/cart"
+            className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+          >
             Cart
           </Link>
           {token ? (
             <>
-              <Link href="/orders" className="hover:underline">
+              <Link
+                href="/orders"
+                className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+              >
                 Orders
               </Link>
               <button
                 onClick={logout}
-                className="text-sm text-red-600 underline underline-offset-4 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                className="ml-2 rounded-md px-3 py-1.5 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
               >
                 Sign out
               </button>
             </>
           ) : (
-            <>
-              <Link href="/auth/login" className="hover:underline">
-                Sign in
-              </Link>
-            </>
+            <Link
+              href="/auth/login"
+              className="ml-2 rounded-md bg-black px-4 py-1.5 font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+            >
+              Sign in
+            </Link>
           )}
         </nav>
       </div>
