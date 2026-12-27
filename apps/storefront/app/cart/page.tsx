@@ -1,54 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { getCart, removeCartItem, clearCart, type CartItem } from "@/lib/api";
 import { useAuth } from "@/contexts/auth-context";
+import { useCart, useRemoveCartItem, useClearCart } from "@/lib/queries";
 import Link from "next/link";
 
 export default function CartPage() {
   const { token } = useAuth();
-  const [cart, setCart] = useState<{
-    id: string;
-    items: CartItem[];
-  } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: cart, isLoading, isError } = useCart();
+  const removeItem = useRemoveCartItem();
+  const clear = useClearCart();
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      if (!token) {
-        setError("Please sign in to view your cart.");
-        setLoading(false);
-        return;
-      }
-      try {
-        const c = await getCart();
-        if (!mounted) return;
-        setCart({ id: c.id, items: c.items });
-      } catch {
-        if (!mounted) return;
-        setError("Failed to load cart.");
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, [token]);
-
-  const total = cart?.items.reduce(
-    (sum, item) => sum + Number(item.product.price) * item.quantity,
-    0,
-  );
-
-  if (loading) return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading cart…</p>;
-  if (error) {
+  if (!token) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">{error}</p>
+        <p className="text-zinc-500">Please sign in to view your cart.</p>
         <Link href="/auth/login" className="mt-4 inline-block text-sm underline underline-offset-4">
           Sign in
         </Link>
@@ -56,11 +22,27 @@ export default function CartPage() {
     );
   }
 
+  if (isLoading) {
+    return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading cart…</p>;
+  }
+  if (isError || !cart) {
+    return (
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <p className="text-zinc-500">Failed to load cart.</p>
+      </section>
+    );
+  }
+
+  const total = cart.items.reduce(
+    (sum, item) => sum + Number(item.product.price) * item.quantity,
+    0,
+  );
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight">Your cart</h1>
 
-      {!cart || cart.items.length === 0 ? (
+      {cart.items.length === 0 ? (
         <div className="mt-12 text-center">
           <p className="text-zinc-500">Your cart is empty.</p>
           <Link
@@ -100,7 +82,7 @@ export default function CartPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <button
-                    onClick={() => removeCartItem(item.id)}
+                    onClick={() => removeItem.mutate(item.id)}
                     className="text-sm text-red-600 underline underline-offset-4 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
                   >
                     Remove
@@ -114,11 +96,11 @@ export default function CartPage() {
             <div>
               <p className="text-lg font-bold">Total</p>
               <p className="text-2xl font-bold">
-                ₹{total?.toLocaleString("en-IN")}
+                ₹{total.toLocaleString("en-IN")}
               </p>
             </div>
             <button
-              onClick={clearCart}
+              onClick={() => clear.mutate()}
               className="text-sm text-red-600 underline underline-offset-4 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
             >
               Clear cart

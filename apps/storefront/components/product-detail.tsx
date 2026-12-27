@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Product } from "@/types/product";
-import { addToCart } from "@/lib/api";
+import { useAddToCart } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -11,24 +11,23 @@ export function ProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
     product.variants[0] ?? null,
   );
-  const [adding, setAdding] = useState(false);
+  const addToCart = useAddToCart();
   const [added, setAdded] = useState(false);
 
   const price = selectedVariant?.price ?? product.price;
 
   async function handleAddToCart() {
     if (!selectedVariant) return;
-    setAdding(true);
     try {
-      await addToCart({
+      await addToCart.mutateAsync({
         productId: product.id,
         variantId: selectedVariant.id,
         quantity: 1,
       });
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
-    } finally {
-      setAdding(false);
+    } catch {
+      // ignore
     }
   }
 
@@ -93,15 +92,15 @@ export function ProductDetail({ product }: { product: Product }) {
           <div className="mt-6 flex gap-3">
             <button
               onClick={handleAddToCart}
-              disabled={adding || added}
+              disabled={addToCart.isPending || added}
               className={cn(
                 "flex-1 px-6 py-3 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed",
-                adding || added
+                addToCart.isPending || added
                   ? "bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
                   : "bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-900",
               )}
             >
-              {adding ? "Adding…" : added ? "Added ✓" : "Add to cart"}
+              {addToCart.isPending ? "Adding…" : added ? "Added ✓" : "Add to cart"}
             </button>
           </div>
         </div>

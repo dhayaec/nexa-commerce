@@ -1,32 +1,11 @@
-import Link from "next/link";
-import { listProducts } from "@/lib/api";
-import { ProductCard } from "@/components/product-card";
-import type { Product } from "@/types/product";
+"use client";
 
-export default async function Home() {
-  let products: Product[] = [];
-  try {
-    const { items } = await listProducts({ pageSize: 3 });
-    products = items.map((p) => ({
-      id: p.id,
-      name: p.name,
-      description: p.description,
-      price: Number(p.price),
-      currency: p.currency as "INR",
-      image: p.image,
-      category: p.category.name,
-      rating: Number(p.rating),
-      reviewCount: p.reviewCount,
-      variants: p.variants.map((v) => ({
-        id: v.id,
-        name: v.name,
-        price: Number(v.price),
-        stock: v.stock,
-      })),
-    }));
-  } catch {
-    products = [];
-  }
+import Link from "next/link";
+import { ProductCard } from "@/components/product-card";
+import { useFeaturedProducts } from "@/lib/queries";
+
+export default function Home() {
+  const { data: products = [] } = useFeaturedProducts();
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-12">

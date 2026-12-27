@@ -1,0 +1,125 @@
+"use client";
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getProduct, listCategories, listProducts, getCart, addToCart, removeCartItem, clearCart, checkout, listOrders } from "@/lib/api";
+import type { Product } from "@/types/product";
+
+export function useProducts() {
+  return useQuery({
+    queryKey: ["products"],
+    queryFn: async () => {
+      const res = await listProducts({ pageSize: 100 });
+      return res.items.map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        price: Number(p.price),
+        currency: p.currency as "INR",
+        image: p.image,
+        category: p.category.name,
+        rating: Number(p.rating),
+        reviewCount: p.reviewCount,
+        variants: p.variants.map((v) => ({
+          id: v.id,
+          name: v.name,
+          price: Number(v.price),
+          stock: v.stock,
+        })),
+      })) as Product[];
+    },
+  });
+}
+
+export function useFeaturedProducts() {
+  return useQuery({
+    queryKey: ["products", "featured"],
+    queryFn: async () => {
+      const { items } = await listProducts({ pageSize: 3 });
+      return items.map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        price: Number(p.price),
+        currency: p.currency as "INR",
+        image: p.image,
+        category: p.category.name,
+        rating: Number(p.rating),
+        reviewCount: p.reviewCount,
+        variants: p.variants.map((v) => ({
+          id: v.id,
+          name: v.name,
+          price: Number(v.price),
+          stock: v.stock,
+        })),
+      })) as Product[];
+    },
+  });
+}
+
+export function useProduct(slug: string) {
+  return useQuery({
+    queryKey: ["product", slug],
+    queryFn: () => getProduct(slug),
+    enabled: !!slug,
+  });
+}
+
+export function useCategories() {
+  return useQuery({
+    queryKey: ["categories"],
+    queryFn: async () => {
+      const cats = await listCategories();
+      return ["All", ...cats.map((c) => c.name)];
+    },
+  });
+}
+
+export function useCart() {
+  return useQuery({
+    queryKey: ["cart"],
+    queryFn: getCart,
+    retry: false,
+  });
+}
+
+export function useAddToCart() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: addToCart,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["cart"] }),
+  });
+}
+
+export function useRemoveCartItem() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: removeCartItem,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["cart"] }),
+  });
+}
+
+export function useClearCart() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: clearCart,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["cart"] }),
+  });
+}
+
+export function useCheckout() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: checkout,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["cart"] });
+      qc.invalidateQueries({ queryKey: ["orders"] });
+    },
+  });
+}
+
+export function useOrders() {
+  return useQuery({
+    queryKey: ["orders"],
+    queryFn: listOrders,
+  });
+}

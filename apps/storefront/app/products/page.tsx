@@ -1,55 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ProductCard } from "@/components/product-card";
-import { listCategories, listProducts } from "@/lib/api";
+import { useCategories, useProducts } from "@/lib/queries";
 import { cn } from "@/lib/utils";
-import { Product } from "@/types/product";
 
 export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<string[]>(["All"]);
+  const { data: products = [], isLoading } = useProducts();
+  const { data: categories = ["All"] } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const [catRes, prodRes] = await Promise.all([
-          listCategories(),
-          listProducts({ pageSize: 100 }),
-        ]);
-        if (!mounted) return;
-        setCategories(["All", ...catRes.map((c) => c.name)]);
-        setProducts(
-          prodRes.items.map((p) => ({
-            id: p.id,
-            name: p.name,
-            description: p.description,
-            price: Number(p.price),
-            currency: p.currency as "INR",
-            image: p.image,
-            category: p.category.name,
-            rating: Number(p.rating),
-            reviewCount: p.reviewCount,
-            variants: p.variants.map((v) => ({
-              id: v.id,
-              name: v.name,
-              price: Number(v.price),
-              stock: v.stock,
-            })),
-          })),
-        );
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const filtered = products.filter(
     (p) =>
@@ -93,7 +53,7 @@ export default function ProductsPage() {
       </div>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {loading ? (
+        {isLoading ? (
           <p className="col-span-full text-zinc-500">Loading…</p>
         ) : filtered.length === 0 ? (
           <p className="col-span-full text-zinc-500">No products found.</p>

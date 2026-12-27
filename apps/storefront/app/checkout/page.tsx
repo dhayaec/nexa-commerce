@@ -2,31 +2,28 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { checkout } from "@/lib/api";
 import { useAuth } from "@/contexts/auth-context";
+import { useCheckout } from "@/lib/queries";
 import Link from "next/link";
 
 export default function CheckoutPage() {
   const { token } = useAuth();
   const router = useRouter();
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const checkoutMutation = useCheckout();
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleCheckout() {
     if (!token) {
       router.push("/auth/login");
       return;
     }
-    setError("");
-    setSubmitting(true);
+    setError(null);
     try {
-      const order = await checkout();
+      const order = await checkoutMutation.mutateAsync();
       setOrderId(order.id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Checkout failed");
-    } finally {
-      setSubmitting(false);
     }
   }
 
@@ -71,10 +68,10 @@ export default function CheckoutPage() {
 
         <button
           onClick={handleCheckout}
-          disabled={submitting || !token}
+          disabled={checkoutMutation.isPending || !token}
           className="w-full py-3 rounded-lg bg-black text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
         >
-          {submitting ? "Placing order…" : "Confirm order"}
+          {checkoutMutation.isPending ? "Placing order…" : "Confirm order"}
         </button>
 
         <p className="mt-6 text-sm text-center text-zinc-500 dark:text-zinc-400">

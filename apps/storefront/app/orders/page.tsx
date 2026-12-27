@@ -1,48 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { listOrders, type Order } from "@/lib/api";
 import { useAuth } from "@/contexts/auth-context";
+import { useOrders } from "@/lib/queries";
 import Link from "next/link";
 
 export default function OrdersPage() {
   const { token } = useAuth();
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: orders = [], isLoading, isError } = useOrders();
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      if (!token) {
-        setError("Please sign in to view your orders.");
-        setLoading(false);
-        return;
-      }
-      try {
-        const data = await listOrders();
-        if (!mounted) return;
-        setOrders(data);
-      } catch {
-        if (!mounted) return;
-        setError("Failed to load orders.");
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, [token]);
-
-  if (loading) return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading orders…</p>;
-  if (error) {
+  if (!token) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">{error}</p>
+        <p className="text-zinc-500">Please sign in to view your orders.</p>
         <Link href="/auth/login" className="mt-4 inline-block text-sm underline underline-offset-4">
           Sign in
         </Link>
+      </section>
+    );
+  }
+
+  if (isLoading) {
+    return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading orders…</p>;
+  }
+  if (isError) {
+    return (
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <p className="text-zinc-500">Failed to load orders.</p>
       </section>
     );
   }
