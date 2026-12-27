@@ -1,0 +1,19 @@
+{
+  "name": "nexacommerce",
+  "private": true,
+  "description": "NexaCommerce AI — AI-powered e-commerce platform",
+  "version": "0.1.0",
+  "scripts": {
+    "dev:storefront": "pnpm --filter storefront dev",
+    "build:storefront": "pnpm --filter storefront build",
+    "lint": "pnpm --filter storefront lint",
+    "type-check": "pnpm --filter storefront type-check"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.9.0"
+}

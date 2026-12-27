@@ -1,0 +1,22 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_AUTH_TOKEN": "omniroute",
+    "ANTHROPIC_MODEL": "kc/kilo-auto/free",
+    "ANTHROPIC_SMALL_FAST_MODEL": "kc/kilo-auto/free",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "kc/kilo-auto/free",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "kc/kilo-auto/free",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "kc/kilo-auto/free",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --version)",
+      "Bash(pnpm type-check *)",
+      "Bash(pnpm lint *)",
+      "Bash(pnpm add *)",
+      "Bash(timeout 60 pnpm dev)",
+      "Bash(pnpm build *)"
+    ]
+  }
+}
