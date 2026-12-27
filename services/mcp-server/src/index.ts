@@ -60,7 +60,11 @@ async function main() {
   console.error("MCP server running on stdio");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+export { server, api };

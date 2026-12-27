@@ -1,4 +1,5 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config();
 
 const API_BASE = process.env.API_BASE_URL ?? "http://localhost:4000";
 
