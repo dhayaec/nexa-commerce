@@ -1,18 +1,19 @@
 {
   "name": "nexacommerce",
   "private": true,
-  "description": "NexaCommerce AI — AI-powered e-commerce platform",
+  "description": "NexaCommerce AI \u00e2\u20ac\u201d AI-powered e-commerce platform",
   "version": "0.1.0",
   "scripts": {
+    "dev:api": "pnpm --filter api start:dev",
     "dev:storefront": "pnpm --filter storefront dev",
     "start": "concurrently \"pnpm --filter api start:prod\" \"pnpm --filter storefront start\"",
     "build": "pnpm --filter api build && pnpm --filter storefront build",
     "build:storefront": "pnpm --filter storefront build",
-    "dev:api": "pnpm --filter api start:dev",
     "build:api": "pnpm --filter api build",
     "lint": "pnpm --filter storefront lint && pnpm --filter api lint",
     "type-check": "pnpm --filter storefront type-check && pnpm --filter api type-check",
-    "commitlint": "commitlint"
+    "commitlint": "commitlint",
+    "dev": "concurrently \"pnpm dev:api\" \"pnpm dev:storefront\""
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

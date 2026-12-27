@@ -17,7 +17,10 @@ export class CartService {
   constructor(private prisma: PrismaService) {}
 
   async getOrCreateCart(userId: string) {
-    let cart = await this.prisma.cart.findUnique({ where: { userId } });
+    let cart = await this.prisma.cart.findUnique({
+      where: { userId },
+      include: { items: { include: { product: true, variant: true } } },
+    });
     if (!cart) {
       cart = await this.prisma.cart.create({
         data: { userId },
@@ -28,12 +31,7 @@ export class CartService {
   }
 
   async getCart(userId: string) {
-    const cart = await this.prisma.cart.findUnique({
-      where: { userId },
-      include: { items: { include: { product: true, variant: true } } },
-    });
-    if (!cart) throw new NotFoundException('Cart not found');
-    return cart;
+    return this.getOrCreateCart(userId);
   }
 
   async addItem(data: AddToCartInput) {

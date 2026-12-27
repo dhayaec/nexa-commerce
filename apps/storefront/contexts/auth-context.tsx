@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { getToken, removeToken, setToken, type AuthResponse } from "@/lib/api";
 
 interface AuthContextType {
@@ -19,6 +19,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthResponse["user"] | null>(null);
+  const [token, setTokenState] = useState<string | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTokenState(getToken());
+  }, []);
 
   async function login(data: { email: string; password: string }) {
     const res = await fetch(
@@ -36,6 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const dataRes: AuthResponse = await res.json();
     setToken(dataRes.token);
     setUser(dataRes.user);
+    setTokenState(dataRes.token);
   }
 
   async function register(data: {
@@ -58,17 +65,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const dataRes: AuthResponse = await res.json();
     setToken(dataRes.token);
     setUser(dataRes.user);
+    setTokenState(dataRes.token);
   }
 
   function logout() {
     removeToken();
     setUser(null);
+    setTokenState(null);
   }
 
   return (
-    <AuthContext.Provider
-      value={{ user, token: getToken(), login, register, logout }}
-    >
+    <AuthContext.Provider value={{ user, token, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
@@ -76,7 +83,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx)
-    throw new Error("useAuth must be used within an AuthProvider");
+  if (!ctx) throw new Error("useAuth must be used within an AuthProvider");
   return ctx;
 }

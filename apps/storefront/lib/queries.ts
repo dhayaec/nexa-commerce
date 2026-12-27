@@ -11,6 +11,7 @@ export function useProducts() {
       const res = await listProducts({ pageSize: 100 });
       return res.items.map((p) => ({
         id: p.id,
+        slug: p.slug,
         name: p.name,
         description: p.description,
         price: Number(p.price),
@@ -37,6 +38,7 @@ export function useFeaturedProducts() {
       const { items } = await listProducts({ pageSize: 3 });
       return items.map((p) => ({
         id: p.id,
+        slug: p.slug,
         name: p.name,
         description: p.description,
         price: Number(p.price),
@@ -74,11 +76,20 @@ export function useCategories() {
   });
 }
 
-export function useCart() {
+export function useCart(enabled = true) {
   return useQuery({
     queryKey: ["cart"],
     queryFn: getCart,
+    enabled,
     retry: false,
+  });
+}
+
+export function useOrders(enabled = true) {
+  return useQuery({
+    queryKey: ["orders"],
+    queryFn: listOrders,
+    enabled,
   });
 }
 
@@ -114,12 +125,5 @@ export function useCheckout() {
       qc.invalidateQueries({ queryKey: ["cart"] });
       qc.invalidateQueries({ queryKey: ["orders"] });
     },
-  });
-}
-
-export function useOrders() {
-  return useQuery({
-    queryKey: ["orders"],
-    queryFn: listOrders,
   });
 }

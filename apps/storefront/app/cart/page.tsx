@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default function CartPage() {
   const { token } = useAuth();
-  const { data: cart, isLoading, isError } = useCart();
+  const { data: cart, isLoading, isError } = useCart(!!token);
   const removeItem = useRemoveCartItem();
   const clear = useClearCart();
 

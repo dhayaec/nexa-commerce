@@ -22,7 +22,7 @@ interface RequestUser {
 export class CartController {
   constructor(private readonly cartService: CartService) {}
 
-  @Get()
+  @Post()
   getCart(@Request() req: RequestUser) {
     return this.cartService.getCart(req.user.sub);
   }

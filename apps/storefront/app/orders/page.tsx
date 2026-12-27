@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function OrdersPage() {
   const { token } = useAuth();
-  const { data: orders = [], isLoading, isError } = useOrders();
+  const { data: orders = [], isLoading, isError } = useOrders(!!token);
 
   if (!token) {
     return (

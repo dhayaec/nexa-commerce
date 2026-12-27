@@ -48,6 +48,7 @@ export type AuthResponse = {
 function toProduct(p: ApiProduct): Product {
   return {
     id: p.id,
+    slug: p.slug,
     name: p.name,
     description: p.description,
     price: Number(p.price),
@@ -198,7 +199,7 @@ export type Cart = {
 };
 
 export async function getCart(): Promise<Cart> {
-  return authedRequest<Cart>(`${API_BASE}/cart`);
+  return authedRequest<Cart>(`${API_BASE}/cart`, { method: "POST" });
 }
 
 export type AddToCartInput = {
