@@ -5,7 +5,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
   return (
     <article
       className={cn(
-        "rounded-lg border border-black/[.08] bg-white p-4 shadow-sm dark:border-white/[.14] dark:bg-zinc-900",
+        "rounded-lg border border-black/8 bg-white p-4 shadow-sm dark:border-white/14 dark:bg-zinc-900",
         className,
       )}
     >
