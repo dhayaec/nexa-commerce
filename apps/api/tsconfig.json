@@ -16,12 +16,18 @@
     "skipLibCheck": true,
     "strictNullChecks": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["jest", "node"],
+    "types": [
+      "jest",
+      "node"
+    ],
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@generated/prisma": ["./generated/prisma/index"]
-    }
+      "@generated/prisma": [
+        "./generated/prisma/index"
+      ]
+    },
+    "rootDir": "."
   }
 }
