@@ -1,0 +1,1 @@
+- [Tailwind canonical classes rule](tailwind-canonical-classes-rule.md) — use decimal integers (`border-black/8`, `dark:border-white/14`), not decimal fractions (`[.08]`, `[.14]`)
