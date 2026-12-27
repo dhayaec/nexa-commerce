@@ -6,10 +6,15 @@
   "scripts": {
     "dev:storefront": "pnpm --filter storefront dev",
     "build:storefront": "pnpm --filter storefront build",
-    "lint": "pnpm --filter storefront lint",
-    "type-check": "pnpm --filter storefront type-check"
+    "dev:api": "pnpm --filter api start:dev",
+    "build:api": "pnpm --filter api build",
+    "lint": "pnpm --filter storefront lint && pnpm --filter api lint",
+    "type-check": "pnpm --filter storefront type-check && pnpm --filter api type-check",
+    "commitlint": "commitlint"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "prettier": "^3.3.3"
   },
   "engines": {
