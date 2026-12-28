@@ -17,7 +17,6 @@ export default function AdminProductsPage() {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
@@ -30,14 +29,12 @@ export default function AdminProductsPage() {
     try {
       await createProduct.mutateAsync({
         name,
-        slug,
         description,
         price: Number(price),
         image,
         categoryId,
       });
       setName("");
-      setSlug("");
       setDescription("");
       setPrice("");
       setImage("");
@@ -56,7 +53,6 @@ export default function AdminProductsPage() {
         id: editingId,
         data: {
           name,
-          slug,
           description,
           price: price ? Number(price) : undefined,
           image,
@@ -65,7 +61,6 @@ export default function AdminProductsPage() {
       });
       setEditingId(null);
       setName("");
-      setSlug("");
       setDescription("");
       setPrice("");
       setImage("");
@@ -126,18 +121,6 @@ export default function AdminProductsPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-              Slug
-            </label>
-            <input
-              type="text"
-              required
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
               className="mt-1 w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
             />
           </div>
@@ -229,18 +212,6 @@ export default function AdminProductsPage() {
                 className="mt-1 w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                Slug
-              </label>
-              <input
-                type="text"
-                required
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                className="mt-1 w-full px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
-              />
-            </div>
             <div className="col-span-2">
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
                 Description
@@ -305,9 +276,6 @@ export default function AdminProductsPage() {
                 Name
               </th>
               <th className="pb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
-                Slug
-              </th>
-              <th className="pb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
                 Price
               </th>
               <th className="pb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
@@ -333,17 +301,6 @@ export default function AdminProductsPage() {
                     />
                   ) : (
                     p.name
-                  )}
-                </td>
-                <td className="py-3 text-zinc-900 dark:text-white">
-                  {editingId === p.id ? (
-                    <input
-                      defaultValue={p.slug}
-                      onChange={(e) => setSlug(e.target.value)}
-                      className="w-full px-2 py-1 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"
-                    />
-                  ) : (
-                    p.slug
                   )}
                 </td>
                 <td className="py-3 text-zinc-900 dark:text-white">
@@ -395,7 +352,6 @@ export default function AdminProductsPage() {
                         onClick={() => {
                           setEditingId(p.id);
                           setName(p.name);
-                          setSlug(p.slug ?? "");
                           setDescription(p.description);
                           setPrice(String(p.price));
                           setImage(p.image);

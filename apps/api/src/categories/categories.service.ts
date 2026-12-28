@@ -8,7 +8,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 export type CreateCategoryInput = {
   name: string;
-  slug: string;
+  slug?: string;
 };
 
 export type UpdateCategoryInput = {
@@ -37,12 +37,21 @@ export class CategoriesService {
   }
 
   async create(data: CreateCategoryInput) {
-    const existing = await this.prisma.category.findUnique({
-      where: { slug: data.slug },
-    });
-    if (existing) throw new ConflictException('Slug already in use');
+    const baseSlug = (data.slug ?? data.name)
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
+    let slug = baseSlug;
+    let counter = 1;
+    while (true) {
+      const existing = await this.prisma.category.findUnique({
+        where: { slug },
+      });
+      if (!existing) break;
+      slug = `${baseSlug}-${counter++}`;
+    }
     return this.prisma.category.create({
-      data: { name: data.name, slug: data.slug },
+      data: { name: data.name, slug },
       include: { _count: { select: { products: true } } },
     });
   }

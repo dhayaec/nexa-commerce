@@ -227,7 +227,7 @@ export async function clearCart(): Promise<void> {
 /** Admin: Products */
 export async function createProduct(data: {
   name: string;
-  slug: string;
+  slug?: string;
   description: string;
   price: number;
   currency?: string;
@@ -269,7 +269,7 @@ export async function deleteProduct(id: string) {
 }
 
 /** Admin: Categories */
-export async function createCategory(data: { name: string; slug: string }) {
+export async function createCategory(data: { name: string; slug?: string }) {
   return authedRequest(`${API_BASE}/categories`, {
     method: "POST",
     body: JSON.stringify(data),

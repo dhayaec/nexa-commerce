@@ -10,7 +10,7 @@ type ProductOrderByWithRelationInput = Prisma.ProductOrderByWithRelationInput;
 
 export type CreateProductInput = {
   name: string;
-  slug: string;
+  slug?: string;
   description: string;
   price: number;
   currency?: string;
@@ -115,14 +115,23 @@ export class ProductsService {
   }
 
   async create(data: CreateProductInput) {
-    const existing = await this.prisma.product.findUnique({
-      where: { slug: data.slug },
-    });
-    if (existing) throw new ConflictException('Slug already in use');
+    const baseSlug = (data.slug ?? data.name)
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
+    let slug = baseSlug;
+    let counter = 1;
+    while (true) {
+      const existing = await this.prisma.product.findUnique({
+        where: { slug },
+      });
+      if (!existing) break;
+      slug = `${baseSlug}-${counter++}`;
+    }
     return this.prisma.product.create({
       data: {
         name: data.name,
-        slug: data.slug,
+        slug,
         description: data.description,
         price: data.price,
         currency: data.currency ?? 'INR',
