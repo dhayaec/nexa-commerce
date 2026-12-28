@@ -1,8 +1,36 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '@generated/prisma';
 type ProductWhereInput = Prisma.ProductWhereInput;
 type ProductOrderByWithRelationInput = Prisma.ProductOrderByWithRelationInput;
+
+export type CreateProductInput = {
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  currency?: string;
+  image: string;
+  categoryId: string;
+  rating?: number;
+  isActive?: boolean;
+};
+
+export type UpdateProductInput = {
+  name?: string;
+  slug?: string;
+  description?: string;
+  price?: number;
+  currency?: string;
+  image?: string;
+  categoryId?: string;
+  rating?: number;
+  isActive?: boolean;
+};
 
 export type ProductFilter = {
   search?: string;
@@ -84,5 +112,48 @@ export class ProductsService {
     });
     if (!product) throw new NotFoundException(`Product ${slug} not found`);
     return product;
+  }
+
+  async create(data: CreateProductInput) {
+    const existing = await this.prisma.product.findUnique({
+      where: { slug: data.slug },
+    });
+    if (existing) throw new ConflictException('Slug already in use');
+    return this.prisma.product.create({
+      data: {
+        name: data.name,
+        slug: data.slug,
+        description: data.description,
+        price: data.price,
+        currency: data.currency ?? 'INR',
+        image: data.image,
+        categoryId: data.categoryId,
+        rating: data.rating ?? 0,
+        isActive: data.isActive ?? true,
+      },
+      include: { category: true },
+    });
+  }
+
+  async update(id: string, data: UpdateProductInput) {
+    const product = await this.prisma.product.findUnique({ where: { id } });
+    if (!product) throw new NotFoundException(`Product #${id} not found`);
+    if (data.slug && data.slug !== product.slug) {
+      const existing = await this.prisma.product.findUnique({
+        where: { slug: data.slug },
+      });
+      if (existing) throw new ConflictException('Slug already in use');
+    }
+    return this.prisma.product.update({
+      where: { id },
+      data,
+      include: { category: true },
+    });
+  }
+
+  async remove(id: string) {
+    const product = await this.prisma.product.findUnique({ where: { id } });
+    if (!product) throw new NotFoundException(`Product #${id} not found`);
+    return this.prisma.product.delete({ where: { id } });
   }
 }

@@ -1,8 +1,7 @@
 import type { Category, Order, Product } from "@/types/product";
 export type { Order };
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
 type ApiProduct = {
   id: string;
@@ -98,16 +97,16 @@ export async function listProducts(params?: {
   const qs = new URLSearchParams();
   if (params?.search) qs.set("search", params.search);
   if (params?.categoryId) qs.set("categoryId", params.categoryId);
-  if (params?.minPrice !== undefined) qs.set("minPrice", String(params.minPrice));
-  if (params?.maxPrice !== undefined) qs.set("maxPrice", String(params.maxPrice));
+  if (params?.minPrice !== undefined)
+    qs.set("minPrice", String(params.minPrice));
+  if (params?.maxPrice !== undefined)
+    qs.set("maxPrice", String(params.maxPrice));
   if (params?.sortBy) qs.set("sortBy", params.sortBy);
   if (params?.sortOrder) qs.set("sortOrder", params.sortOrder);
   if (params?.page) qs.set("page", String(params.page));
   if (params?.pageSize) qs.set("pageSize", String(params.pageSize));
 
-  return request<ProductsResponse>(
-    `${API_BASE}/products?${qs.toString()}`,
-  );
+  return request<ProductsResponse>(`${API_BASE}/products?${qs.toString()}`);
 }
 
 export async function getProduct(slug: string): Promise<Product> {
@@ -223,6 +222,88 @@ export async function removeCartItem(itemId: string): Promise<void> {
 
 export async function clearCart(): Promise<void> {
   await authedRequest<void>(`${API_BASE}/cart`, { method: "DELETE" });
+}
+
+/** Admin: Products */
+export async function createProduct(data: {
+  name: string;
+  slug: string;
+  description: string;
+  price: number;
+  currency?: string;
+  image: string;
+  categoryId: string;
+  rating?: number;
+  isActive?: boolean;
+}) {
+  return authedRequest(`${API_BASE}/products`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function updateProduct(
+  id: string,
+  data: {
+    name?: string;
+    slug?: string;
+    description?: string;
+    price?: number;
+    currency?: string;
+    image?: string;
+    categoryId?: string;
+    rating?: number;
+    isActive?: boolean;
+  },
+) {
+  return authedRequest(`${API_BASE}/products/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteProduct(id: string) {
+  return authedRequest(`${API_BASE}/products/${id}`, {
+    method: "DELETE",
+  });
+}
+
+/** Admin: Categories */
+export async function createCategory(data: { name: string; slug: string }) {
+  return authedRequest(`${API_BASE}/categories`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function updateCategory(
+  id: string,
+  data: {
+    name?: string;
+    slug?: string;
+  },
+) {
+  return authedRequest(`${API_BASE}/categories/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteCategory(id: string) {
+  return authedRequest(`${API_BASE}/categories/${id}`, {
+    method: "DELETE",
+  });
+}
+
+/** Auth: Change password */
+export async function changePassword(data: {
+  currentPassword: string;
+  newPassword: string;
+}) {
+  return authedRequest(`${API_BASE}/users/change-password`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
 }
 
 /** Orders */

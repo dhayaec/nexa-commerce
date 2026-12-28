@@ -1,5 +1,20 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+  BadRequestException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+
+export type CreateCategoryInput = {
+  name: string;
+  slug: string;
+};
+
+export type UpdateCategoryInput = {
+  name?: string;
+  slug?: string;
+};
 
 @Injectable()
 export class CategoriesService {
@@ -19,5 +34,46 @@ export class CategoriesService {
     });
     if (!category) throw new NotFoundException(`Category #${id} not found`);
     return category;
+  }
+
+  async create(data: CreateCategoryInput) {
+    const existing = await this.prisma.category.findUnique({
+      where: { slug: data.slug },
+    });
+    if (existing) throw new ConflictException('Slug already in use');
+    return this.prisma.category.create({
+      data: { name: data.name, slug: data.slug },
+      include: { _count: { select: { products: true } } },
+    });
+  }
+
+  async update(id: string, data: UpdateCategoryInput) {
+    const category = await this.prisma.category.findUnique({ where: { id } });
+    if (!category) throw new NotFoundException(`Category #${id} not found`);
+    if (data.slug && data.slug !== category.slug) {
+      const existing = await this.prisma.category.findUnique({
+        where: { slug: data.slug },
+      });
+      if (existing) throw new ConflictException('Slug already in use');
+    }
+    return this.prisma.category.update({
+      where: { id },
+      data,
+      include: { _count: { select: { products: true } } },
+    });
+  }
+
+  async remove(id: string) {
+    const category = await this.prisma.category.findUnique({
+      where: { id },
+      include: { _count: { select: { products: true } } },
+    });
+    if (!category) throw new NotFoundException(`Category #${id} not found`);
+    if (category._count.products > 0) {
+      throw new BadRequestException(
+        'Cannot delete category with existing products',
+      );
+    }
+    return this.prisma.category.delete({ where: { id } });
   }
 }

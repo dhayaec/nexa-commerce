@@ -5,8 +5,18 @@ import {
   Param,
   ParseUUIDPipe,
   BadRequestException,
+  Post,
+  Put,
+  Delete,
+  Body,
+  UseGuards,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
+import { AdminGuard } from '../auth/guards/admin.guard';
+import type {
+  CreateProductInput,
+  UpdateProductInput,
+} from './products.service';
 
 type SortBy = 'price' | 'rating' | 'name' | 'createdAt';
 
@@ -63,5 +73,26 @@ export class ProductsController {
   @Get('slug/:slug')
   async findBySlug(@Param('slug') slug: string) {
     return this.productsService.findBySlug(slug);
+  }
+
+  @Post()
+  @UseGuards(AdminGuard)
+  async create(@Body() body: CreateProductInput) {
+    return this.productsService.create(body);
+  }
+
+  @Put(':id')
+  @UseGuards(AdminGuard)
+  async update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: UpdateProductInput,
+  ) {
+    return this.productsService.update(id, body);
+  }
+
+  @Delete(':id')
+  @UseGuards(AdminGuard)
+  async remove(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.productsService.remove(id);
   }
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useAuth } from "@/contexts/auth-context";
 
 export function Header() {
-  const { token, logout } = useAuth();
+  const { token, user, logout } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/8 bg-white/80 backdrop-blur dark:border-white/14 dark:bg-zinc-950/80">
@@ -36,6 +36,14 @@ export function Header() {
               >
                 Orders
               </Link>
+              {user?.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+                >
+                  Admin
+                </Link>
+              )}
               <button
                 onClick={logout}
                 className="ml-2 rounded-md px-3 py-1.5 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"

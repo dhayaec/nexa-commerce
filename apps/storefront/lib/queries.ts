@@ -1,7 +1,24 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getProduct, listCategories, listProducts, getCart, addToCart, removeCartItem, clearCart, checkout, listOrders } from "@/lib/api";
+import {
+  getProduct,
+  listCategories,
+  listProducts,
+  getCart,
+  addToCart,
+  removeCartItem,
+  clearCart,
+  checkout,
+  listOrders,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  createCategory,
+  updateCategory,
+  deleteCategory,
+  changePassword,
+} from "@/lib/api";
 import type { Product } from "@/types/product";
 
 export function useProducts() {
@@ -125,5 +142,118 @@ export function useCheckout() {
       qc.invalidateQueries({ queryKey: ["cart"] });
       qc.invalidateQueries({ queryKey: ["orders"] });
     },
+  });
+}
+
+export function useAdminProducts() {
+  return useQuery({
+    queryKey: ["admin", "products"],
+    queryFn: async () => {
+      const res = await listProducts({ pageSize: 100 });
+      return res.items.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        description: p.description,
+        price: Number(p.price),
+        currency: p.currency as "INR",
+        image: p.image,
+        category: p.category.name,
+        rating: Number(p.rating),
+        reviewCount: p.reviewCount,
+        variants: p.variants.map((v) => ({
+          id: v.id,
+          name: v.name,
+          price: Number(v.price),
+          stock: v.stock,
+        })),
+      })) as Product[];
+    },
+  });
+}
+
+export function useAdminCategories() {
+  return useQuery({
+    queryKey: ["admin", "categories"],
+    queryFn: listCategories,
+  });
+}
+
+export function useCreateProduct() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: createProduct,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "products"] }),
+  });
+}
+
+export function useUpdateProduct() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: {
+        name?: string;
+        slug?: string;
+        description?: string;
+        price?: number;
+        currency?: string;
+        image?: string;
+        categoryId?: string;
+        rating?: number;
+        isActive?: boolean;
+      };
+    }) => updateProduct(id, data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "products"] }),
+  });
+}
+
+export function useDeleteProduct() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: deleteProduct,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "products"] }),
+  });
+}
+
+export function useCreateCategory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: createCategory,
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ["admin", "categories"] }),
+  });
+}
+
+export function useUpdateCategory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: { name?: string; slug?: string };
+    }) => updateCategory(id, data),
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ["admin", "categories"] }),
+  });
+}
+
+export function useDeleteCategory() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: deleteCategory,
+    onSuccess: () =>
+      qc.invalidateQueries({ queryKey: ["admin", "categories"] }),
+  });
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: changePassword,
   });
 }
