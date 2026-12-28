@@ -1,17 +1,22 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  const callbackUrl = searchParams.get("callbackUrl") || "/cart";
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -19,7 +24,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login({ email, password });
-      router.push("/cart");
+      router.push(callbackUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {
