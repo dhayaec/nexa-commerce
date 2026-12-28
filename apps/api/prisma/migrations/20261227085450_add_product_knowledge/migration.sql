@@ -1,3 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
 -- CreateTable
 CREATE TABLE "ProductKnowledge" (
     "id" TEXT NOT NULL,
