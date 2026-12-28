@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   ConflictException,
+  BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { Prisma } from '@generated/prisma';
@@ -115,6 +116,9 @@ export class ProductsService {
   }
 
   async create(data: CreateProductInput) {
+    if (!data.name) {
+      throw new BadRequestException('Product name is required');
+    }
     const baseSlug = (data.slug ?? data.name)
       .toLowerCase()
       .replace(/\s+/g, '-')

@@ -37,6 +37,9 @@ export class CategoriesService {
   }
 
   async create(data: CreateCategoryInput) {
+    if (!data.name) {
+      throw new BadRequestException('Category name is required');
+    }
     const baseSlug = (data.slug ?? data.name)
       .toLowerCase()
       .replace(/\s+/g, '-')
