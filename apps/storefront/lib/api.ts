@@ -54,6 +54,7 @@ function toProduct(p: ApiProduct): Product {
     currency: p.currency as "INR",
     image: p.image,
     category: p.category.name,
+    categoryId: p.categoryId,
     rating: Number(p.rating),
     reviewCount: p.reviewCount,
     variants: p.variants.map((v) => ({

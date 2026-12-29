@@ -12,6 +12,7 @@ const product: Product = {
   currency: "INR",
   image: "/image.png",
   category: "Electronics",
+  categoryId: "cat-electronics",
   rating: 4.5,
   reviewCount: 10,
   variants: [{ id: "v1", name: "Default", price: 999, stock: 5 }],
@@ -27,7 +28,9 @@ beforeEach(() => mutate.mockReset());
 describe("ProductCard", () => {
   it("renders product name, price and add-to-cart button", () => {
     render(<ProductCard product={product} />);
-    expect(screen.getByRole("heading", { name: /Test Product/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Test Product/i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/₹999/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Add to cart/i).length).toBeGreaterThan(0);
   });

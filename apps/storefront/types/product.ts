@@ -14,6 +14,7 @@ export type Product = {
   currency: "INR";
   image: string;
   category: string;
+  categoryId: string;
   rating: number;
   reviewCount: number;
   variants: ProductVariant[];

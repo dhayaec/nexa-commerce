@@ -9,6 +9,7 @@ export const products: Product[] = [
     currency: "INR",
     image: "/next.svg",
     category: "Laptops",
+    categoryId: "cat-laptops",
     rating: 4.5,
     reviewCount: 128,
     variants: [
@@ -24,9 +25,12 @@ export const products: Product[] = [
     currency: "INR",
     image: "/next.svg",
     category: "Laptops",
+    categoryId: "cat-laptops",
     rating: 4.3,
     reviewCount: 94,
-    variants: [{ id: "std", name: "16 GB RAM / 1 TB SSD", price: 79999, stock: 8 }],
+    variants: [
+      { id: "std", name: "16 GB RAM / 1 TB SSD", price: 79999, stock: 8 },
+    ],
   },
   {
     id: "keyboard-1",
@@ -36,6 +40,7 @@ export const products: Product[] = [
     currency: "INR",
     image: "/next.svg",
     category: "Accessories",
+    categoryId: "cat-accessories",
     rating: 4.7,
     reviewCount: 312,
     variants: [{ id: "std", name: "Standard", price: 4999, stock: 40 }],
@@ -48,6 +53,7 @@ export const products: Product[] = [
     currency: "INR",
     image: "/next.svg",
     category: "Accessories",
+    categoryId: "cat-accessories",
     rating: 4.4,
     reviewCount: 205,
     variants: [{ id: "std", name: "Standard", price: 1999, stock: 60 }],
