@@ -6,14 +6,20 @@ import { cn } from "@/lib/utils";
 import { useAddToCart } from "@/lib/queries";
 import type { Product } from "@/types/product";
 
-export function ProductCard({ product, className }: { product: Product; className?: string }) {
+export function ProductCard({
+  product,
+  className,
+}: {
+  product: Product;
+  className?: string;
+}) {
   const addToCart = useAddToCart();
   const variant = product.variants[0];
 
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-lg border border-black/8 bg-white p-4 shadow-sm transition hover:shadow-md dark:border-white/14 dark:bg-zinc-900",
+        "group relative flex flex-col rounded-lg border border-border bg-white p-4 shadow-sm transition hover:shadow-md dark:border-white/14 dark:bg-zinc-900",
         className,
       )}
     >
@@ -30,13 +36,17 @@ export function ProductCard({ product, className }: { product: Product; classNam
       </Link>
       <div className="mt-3 flex flex-1 flex-col gap-1">
         <Link href={`/products/${product.slug}`} className="block">
-          <h3 className="text-base font-semibold leading-tight line-clamp-1">{product.name}</h3>
+          <h3 className="text-base font-semibold leading-tight line-clamp-1">
+            {product.name}
+          </h3>
         </Link>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
           {product.description}
         </p>
         <div className="mt-2 flex items-center justify-between">
-          <span className="font-bold">₹{product.price.toLocaleString("en-IN")}</span>
+          <span className="font-bold">
+            ₹{product.price.toLocaleString("en-IN")}
+          </span>
           <span className="text-xs text-zinc-500">★ {product.rating}</span>
         </div>
       </div>
@@ -51,7 +61,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
             quantity: 1,
           })
         }
-        className="mt-3 w-full rounded-md bg-black py-2 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
+        className="mt-3 w-full rounded-md bg-primary py-2 text-sm font-medium text-primary-inverse transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary dark:text-primary-inverse dark:hover:bg-primary-hover"
       >
         {addToCart.isPending ? "Adding…" : "Add to cart"}
       </button>

@@ -23,9 +23,15 @@ export default function AssistantPage() {
         body: JSON.stringify({ question: userMsg.content }),
       });
       const data = await res.json();
-      setMessages((m) => [...m, { role: "assistant", content: data.answer ?? "No response." }]);
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", content: data.answer ?? "No response." },
+      ]);
     } catch {
-      setMessages((m) => [...m, { role: "assistant", content: "Failed to reach AI engine." }]);
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", content: "Failed to reach AI engine." },
+      ]);
     } finally {
       setLoading(false);
     }
@@ -33,22 +39,28 @@ export default function AssistantPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">AI Shopping Assistant</h1>
+      <h1 className="text-3xl font-bold tracking-tight">
+        AI Shopping Assistant
+      </h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Ask about products, specs, or get recommendations. Answers are grounded in the catalog.
+        Ask about products, specs, or get recommendations. Answers are grounded
+        in the catalog.
       </p>
 
-      <div className="mt-8 flex h-[500px] flex-col rounded-xl border border-black/8 bg-white dark:border-white/14 dark:bg-zinc-900">
+      <div className="mt-8 flex h-[500px] flex-col rounded-xl border border-border bg-white dark:border-white/14 dark:bg-zinc-900">
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {messages.length === 0 && (
-            <p className="text-sm text-zinc-500">Try: &quot;Which laptop is best for programming under ₹80,000?&quot;</p>
+            <p className="text-sm text-zinc-500">
+              Try: &quot;Which laptop is best for programming under
+              ₹80,000?&quot;
+            </p>
           )}
           {messages.map((m, i) => (
             <div
               key={i}
               className={`max-w-[80%] rounded-lg px-4 py-2 text-sm ${
                 m.role === "user"
-                  ? "ml-auto bg-black text-white dark:bg-white dark:text-black"
+                  ? "ml-auto bg-primary text-primary-inverse dark:bg-primary dark:text-primary-inverse"
                   : "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white"
               }`}
             >
@@ -57,7 +69,7 @@ export default function AssistantPage() {
           ))}
           {loading && <div className="text-sm text-zinc-500">Thinking…</div>}
         </div>
-        <div className="flex gap-2 border-t border-black/8 p-3 dark:border-white/14">
+        <div className="flex gap-2 border-t border-border p-3 dark:border-white/14">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -68,7 +80,7 @@ export default function AssistantPage() {
           <button
             onClick={send}
             disabled={loading}
-            className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50 dark:bg-white dark:text-black"
+            className="rounded-md bg-primary px-4 py-2 text-primary-inverse disabled:opacity-50 dark:bg-primary dark:text-primary-inverse"
             aria-label="Send"
           >
             <Send size={16} />

@@ -58,7 +58,9 @@ export function ProductDetail({ product }: { product: Product }) {
             {product.description}
           </p>
           <div className="mt-2">
-            <span className="text-2xl font-bold">₹{price.toLocaleString("en-IN")}</span>
+            <span className="text-2xl font-bold">
+              ₹{price.toLocaleString("en-IN")}
+            </span>
           </div>
 
           {product.variants.length > 1 && (
@@ -75,8 +77,8 @@ export function ProductDetail({ product }: { product: Product }) {
                     className={cn(
                       "flex flex-col items-center gap-1 px-4 py-2 rounded-lg border text-sm font-medium transition",
                       selectedVariant?.id === variant.id
-                        ? "border-black/8 bg-black text-white dark:border-white/14 dark:bg-white dark:text-black"
-                        : "border-black/8 text-zinc-600 dark:text-zinc-400 hover:border-black dark:hover:border-white",
+                        ? "border-primary bg-primary text-primary-inverse dark:bg-primary dark:text-primary-inverse"
+                        : "border-border text-zinc-600 dark:text-zinc-400 hover:border-zinc-800 dark:hover:border-zinc-700",
                     )}
                   >
                     <span>{variant.name}</span>
@@ -97,10 +99,14 @@ export function ProductDetail({ product }: { product: Product }) {
                 "flex-1 px-6 py-3 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed",
                 addToCart.isPending || added
                   ? "bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
-                  : "bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-900",
+                  : "bg-primary text-primary-inverse dark:bg-primary dark:text-primary-inverse hover:bg-primary-hover dark:hover:bg-primary-hover",
               )}
             >
-              {addToCart.isPending ? "Adding…" : added ? "Added ✓" : "Add to cart"}
+              {addToCart.isPending
+                ? "Adding…"
+                : added
+                  ? "Added ✓"
+                  : "Add to cart"}
             </button>
           </div>
         </div>

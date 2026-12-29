@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
 import { useCheckout } from "@/lib/queries";
+import { Button } from "@/components/ui";
 import Link from "next/link";
 
 export default function CheckoutPage() {
@@ -36,7 +37,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href="/orders"
-          className="mt-6 inline-block rounded-full bg-black px-6 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
+          className="mt-6 inline-block rounded-full bg-primary px-6 py-2 text-sm font-medium text-primary-inverse hover:bg-primary-hover dark:bg-primary dark:text-primary-inverse dark:hover:bg-primary-hover"
         >
           View my orders
         </Link>
@@ -66,13 +67,14 @@ export default function CheckoutPage() {
           reserved for the selected items.
         </p>
 
-        <button
+        <Button
           onClick={handleCheckout}
           disabled={checkoutMutation.isPending || !token}
-          className="w-full py-3 rounded-lg bg-black text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
+          className="w-full py-3"
+          size="lg"
         >
           {checkoutMutation.isPending ? "Placing order…" : "Confirm order"}
-        </button>
+        </Button>
 
         <p className="mt-6 text-sm text-center text-zinc-500 dark:text-zinc-400">
           Not ready yet?{" "}

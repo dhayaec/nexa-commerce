@@ -203,7 +203,7 @@ export default function AdminProductsPage() {
           <button
             type="submit"
             disabled={createProduct.isPending}
-            className="w-auto py-2 px-4 rounded-lg bg-black text-white font-medium disabled:opacity-50 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
+            className="w-auto py-2 px-4 rounded-lg bg-primary text-primary-inverse font-medium disabled:opacity-50 hover:bg-primary-hover dark:bg-primary dark:text-primary-inverse dark:hover:bg-primary-hover"
           >
             {createProduct.isPending ? "Creating…" : "Create product"}
           </button>
@@ -307,7 +307,7 @@ export default function AdminProductsPage() {
             <button
               type="submit"
               disabled={updateProduct.isPending}
-              className="w-auto py-2 px-4 rounded-lg bg-black text-white font-medium disabled:opacity-50 hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
+              className="w-auto py-2 px-4 rounded-lg bg-primary text-primary-inverse font-medium disabled:opacity-50 hover:bg-primary-hover dark:bg-primary dark:text-primary-inverse dark:hover:bg-primary-hover"
             >
               {updateProduct.isPending ? "Updating…" : "Update product"}
             </button>

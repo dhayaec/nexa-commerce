@@ -1,8 +1,8 @@
 "use client";
 
+import { EmptyState, Skeleton } from "@/components/ui";
 import { useAuth } from "@/contexts/auth-context";
 import { useOrders } from "@/lib/queries";
-import Link from "next/link";
 
 export default function OrdersPage() {
   const { token } = useAuth();
@@ -11,21 +11,29 @@ export default function OrdersPage() {
   if (!token) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">Please sign in to view your orders.</p>
-        <Link href="/auth/login" className="mt-4 inline-block text-sm underline underline-offset-4">
-          Sign in
-        </Link>
+        <EmptyState
+          title="Please sign in to view your orders."
+          action={{ label: "Sign in", href: "/auth/login" }}
+        />
       </section>
     );
   }
 
   if (isLoading) {
-    return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading orders…</p>;
+    return (
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="space-y-4">
+          <Skeleton className="h-24 w-64" />
+          <Skeleton className="h-24 w-96" />
+          <Skeleton className="h-24 w-full" />
+        </div>
+      </section>
+    );
   }
   if (isError) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">Failed to load orders.</p>
+        <EmptyState title="Failed to load orders." />
       </section>
     );
   }
@@ -36,13 +44,10 @@ export default function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="mt-12 text-center">
-          <p className="text-zinc-500">No orders yet.</p>
-          <Link
-            href="/products"
-            className="mt-6 inline-block rounded-full bg-black px-6 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
-          >
-            Browse products
-          </Link>
+          <EmptyState
+            title="No orders yet."
+            action={{ label: "Browse products", href: "/products" }}
+          />
         </div>
       ) : (
         <div className="mt-8 space-y-4">
@@ -52,7 +57,9 @@ export default function OrdersPage() {
               className="border border-zinc-200 dark:border-zinc-800 rounded-xl p-6"
             >
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold">Order #{order.id.slice(0, 8)}</h3>
+                <h3 className="text-lg font-semibold">
+                  Order #{order.id.slice(0, 8)}
+                </h3>
                 <span className="text-xs font-medium px-2 py-1 rounded-full border text-zinc-500 border-zinc-200 dark:text-zinc-400 dark:border-zinc-800 capitalize">
                   {order.status}
                 </span>
@@ -62,17 +69,23 @@ export default function OrdersPage() {
               </p>
               <div className="grid sm:grid-cols-3 gap-4 mb-4 border-t border-zinc-100 dark:border-zinc-800 pt-4">
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Total</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Total
+                  </p>
                   <p className="font-semibold">
                     ₹{order.total.toLocaleString("en-IN")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Items</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Items
+                  </p>
                   <p className="font-semibold">{order.items.length}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">Currency</p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Currency
+                  </p>
                   <p className="font-semibold">{order.currency}</p>
                 </div>
               </div>
@@ -96,9 +109,10 @@ export default function OrdersPage() {
                       )}
                     </div>
                     <span className="font-medium">
-                      ₹{(Number(item.product.price) * item.quantity).toLocaleString(
-                        "en-IN",
-                      )}
+                      ₹
+                      {(
+                        Number(item.product.price) * item.quantity
+                      ).toLocaleString("en-IN")}
                     </span>
                   </div>
                 ))}

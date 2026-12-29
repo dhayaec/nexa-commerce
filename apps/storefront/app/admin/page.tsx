@@ -16,9 +16,9 @@ export default function AdminPage() {
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/admin/products"
-          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-black dark:hover:border-white transition"
+          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-800 dark:hover:border-white transition"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-black dark:group-hover:text-white">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">
             Products
           </h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
@@ -27,9 +27,9 @@ export default function AdminPage() {
         </Link>
         <Link
           href="/admin/categories"
-          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-black dark:hover:border-white transition"
+          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-800 dark:hover:border-white transition"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-black dark:group-hover:text-white">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">
             Categories
           </h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
@@ -38,9 +38,9 @@ export default function AdminPage() {
         </Link>
         <Link
           href="/admin/profile"
-          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-black dark:hover:border-white transition"
+          className="group block p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-800 dark:hover:border-white transition"
         >
-          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-black dark:group-hover:text-white">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-primary dark:group-hover:text-primary">
             Profile
           </h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">

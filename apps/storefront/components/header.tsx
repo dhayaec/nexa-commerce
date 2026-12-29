@@ -7,24 +7,24 @@ export function Header() {
   const { token, user, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/8 bg-white/80 backdrop-blur dark:border-white/14 dark:bg-zinc-950/80">
+    <header className="sticky top-0 z-40 border-b border-border bg-white/80 backdrop-blur dark:border-white/14 dark:bg-zinc-950/80">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white rounded-md px-1"
+          className="text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white rounded-md px-1"
         >
           NexaCommerce
         </Link>
         <nav className="flex items-center gap-1 text-sm">
           <Link
             href="/products"
-            className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+            className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
           >
             Products
           </Link>
           <Link
             href="/cart"
-            className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+            className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
           >
             Cart
           </Link>
@@ -32,14 +32,14 @@ export function Header() {
             <>
               <Link
                 href="/orders"
-                className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+                className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
               >
                 Orders
               </Link>
               {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
-                  className="rounded-md px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+                  className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
                 >
                   Admin
                 </Link>
@@ -54,7 +54,7 @@ export function Header() {
           ) : (
             <Link
               href="/auth/login"
-              className="ml-2 rounded-md bg-black px-4 py-1.5 font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white"
+              className="ml-2 rounded-md bg-primary px-4 py-1.5 font-medium text-primary-inverse hover:bg-primary-hover dark:bg-primary dark:text-primary-inverse dark:hover:bg-primary-hover transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
             >
               Sign in
             </Link>

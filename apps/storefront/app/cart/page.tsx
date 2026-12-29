@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { Skeleton, EmptyState } from "@/components/ui";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth-context";
 import { useCart, useRemoveCartItem, useClearCart } from "@/lib/queries";
-import Link from "next/link";
 
 export default function CartPage() {
   const { token } = useAuth();
@@ -14,21 +15,25 @@ export default function CartPage() {
   if (!token) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">Please sign in to view your cart.</p>
-        <Link href="/auth/login" className="mt-4 inline-block text-sm underline underline-offset-4">
-          Sign in
-        </Link>
+        <EmptyState
+          title="Please sign in to view your cart."
+          action={{ label: "Sign in", href: "/auth/login" }}
+        />
       </section>
     );
   }
 
   if (isLoading) {
-    return <p className="mx-auto max-w-6xl px-6 py-20 text-zinc-500">Loading cart…</p>;
+    return (
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Skeleton className="h-20 w-64" />
+      </section>
+    );
   }
   if (isError || !cart) {
     return (
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <p className="text-zinc-500">Failed to load cart.</p>
+        <EmptyState title="Failed to load cart." />
       </section>
     );
   }
@@ -44,13 +49,10 @@ export default function CartPage() {
 
       {cart.items.length === 0 ? (
         <div className="mt-12 text-center">
-          <p className="text-zinc-500">Your cart is empty.</p>
-          <Link
-            href="/products"
-            className="mt-6 inline-block rounded-full bg-black px-6 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-100"
-          >
-            Browse products
-          </Link>
+          <EmptyState
+            title="Your cart is empty."
+            action={{ label: "Browse products", href: "/products" }}
+          />
         </div>
       ) : (
         <>
@@ -99,12 +101,9 @@ export default function CartPage() {
                 ₹{total.toLocaleString("en-IN")}
               </p>
             </div>
-            <button
-              onClick={() => clear.mutate()}
-              className="text-sm text-red-600 underline underline-offset-4 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
-            >
+            <Button variant="danger" onClick={() => clear.mutate()}>
               Clear cart
-            </button>
+            </Button>
           </div>
         </>
       )}
