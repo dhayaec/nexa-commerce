@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useAddToCart } from "@/lib/queries";
+import { WishlistToggleButton } from "@/components/wishlist-toggle-button";
 import type { Product } from "@/types/product";
 
 export function ProductCard({
@@ -31,6 +32,10 @@ export function ProductCard({
             alt={product.name}
             className="object-contain transition-transform group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 25vw"
+          />
+          <WishlistToggleButton
+            product={product}
+            className="absolute top-2 right-2 z-10"
           />
         </div>
       </Link>

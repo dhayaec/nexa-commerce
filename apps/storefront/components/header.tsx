@@ -31,6 +31,12 @@ export function Header() {
           {token ? (
             <>
               <Link
+                href="/wishlist"
+                className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
+              >
+                Wishlist
+              </Link>
+              <Link
                 href="/orders"
                 className="rounded-md px-3 py-1.5 hover:bg-secondary dark:hover:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-white"
               >

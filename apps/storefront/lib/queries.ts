@@ -18,6 +18,9 @@ import {
   updateCategory,
   deleteCategory,
   changePassword,
+  addToWishlist,
+  listWishlist,
+  removeFromWishlist,
 } from "@/lib/api";
 import type { Product } from "@/types/product";
 
@@ -257,5 +260,30 @@ export function useDeleteCategory() {
 export function useChangePassword() {
   return useMutation({
     mutationFn: changePassword,
+  });
+}
+
+export function useWishlist(enabled = true) {
+  return useQuery({
+    queryKey: ["wishlist"],
+    queryFn: listWishlist,
+    enabled,
+    retry: false,
+  });
+}
+
+export function useAddToWishlist() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: addToWishlist,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["wishlist"] }),
+  });
+}
+
+export function useRemoveFromWishlist() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: removeFromWishlist,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["wishlist"] }),
   });
 }

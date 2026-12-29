@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import Image from "next/image";
 import { Product } from "@/types/product";
 import { useAddToCart } from "@/lib/queries";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { WishlistToggleButton } from "@/components/wishlist-toggle-button";
 
 export function ProductDetail({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
@@ -47,6 +49,10 @@ export function ProductDetail({ product }: { product: Product }) {
             alt={product.name}
             className="rounded-xl object-cover bg-zinc-100 dark:bg-zinc-800"
             sizes="(max-width: 768px) 100vw, 50vw"
+          />
+          <WishlistToggleButton
+            product={product}
+            className="absolute top-4 right-4 z-10"
           />
         </div>
         <div className="flex flex-col gap-4">

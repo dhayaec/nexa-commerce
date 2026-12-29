@@ -307,6 +307,48 @@ export async function changePassword(data: {
   });
 }
 
+/** Wishlist */
+export type WishlistItem = {
+  id: string;
+  productId: string;
+  createdAt: string;
+  product: {
+    id: string;
+    name: string;
+    slug: string;
+    price: string;
+    currency: string;
+    image: string;
+    categoryId: string;
+    category: { id: string; name: string; slug: string };
+    variants: Array<{
+      id: string;
+      name: string;
+      price: string;
+      stock: number;
+      productId: string;
+    }>;
+    isActive: boolean;
+  };
+};
+
+export async function addToWishlist(productId: string) {
+  return authedRequest<{ message?: string }>(`${API_BASE}/wishlist`, {
+    method: "POST",
+    body: JSON.stringify({ productId }),
+  });
+}
+
+export async function listWishlist(): Promise<WishlistItem[]> {
+  return authedRequest<WishlistItem[]>(`${API_BASE}/wishlist`);
+}
+
+export async function removeFromWishlist(productId: string) {
+  return authedRequest<void>(`${API_BASE}/wishlist/${productId}`, {
+    method: "DELETE",
+  });
+}
+
 /** Orders */
 export async function checkout(): Promise<Order> {
   return authedRequest<Order>(`${API_BASE}/orders/checkout`, {

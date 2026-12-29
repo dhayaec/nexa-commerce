@@ -21,6 +21,18 @@ const product: Product = {
 const mutate = vi.fn();
 vi.mock("@/lib/queries", () => ({
   useAddToCart: () => ({ mutate, isPending: false }),
+  useAddToWishlist: () => ({ mutate: vi.fn(), isPending: false }),
+  useRemoveFromWishlist: () => ({ mutate: vi.fn(), isPending: false }),
+  useWishlist: () => ({ data: [], isLoading: false, isError: false }),
+}));
+vi.mock("@/contexts/auth-context", () => ({
+  useAuth: () => ({
+    token: null,
+    user: null,
+    login: vi.fn(),
+    register: vi.fn(),
+    logout: vi.fn(),
+  }),
 }));
 
 beforeEach(() => mutate.mockReset());
