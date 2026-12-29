@@ -11,10 +11,10 @@ Status key: NOT_STARTED | IN_PROGRESS | BLOCKED | IMPLEMENTED | TESTED | VERIFIE
 | F03  | Product Listing & Filtering | IMPLEMENTED | Category pills, search, grid, EmptyState                                                                                      |
 | F04  | Product Details & Variants  | IMPLEMENTED | ProductDetail with variants, add to cart                                                                                      |
 | F05  | Shopping Cart               | IMPLEMENTED | Add/update/remove, totals, empty state                                                                                        |
-| F05b | Coupons                     | NOT_STARTED | No coupon validation                                                                                                          |
+| F05b | Coupons                     | IMPLEMENTED | Coupon model + validate endpoint; percentage/fixed, expiry, usage limits, min order amount                                    |
 | F06  | Authentication & Account    | IMPLEMENTED | Register/login/logout/change-password                                                                                         |
-| F06b | Address Management          | NOT_STARTED | No addresses API/UI                                                                                                           |
-| F06c | Password Reset              | NOT_STARTED | No forgot/reset flow                                                                                                          |
+| F06b | Address Management          | IMPLEMENTED | Address CRUD API (ownership-checked, default handling); storefront types/API helpers                                          |
+| F06c | Password Reset              | IMPLEMENTED | Forgot/reset endpoints with 30-min single-use tokens; storefront API helpers                                                  |
 | F07  | Checkout & Orders           | IMPLEMENTED | Server-recalculated totals, stock decrement, transaction                                                                      |
 | F08  | Order Tracking              | IMPLEMENTED | Order history, details, own-orders only                                                                                       |
 | F08b | Order Cancellation          | TESTED      | PATCH /orders/:id/cancel; PENDING/CONFIRMED only, ownership-checked, stock restocked in a transaction; service spec (5 tests) |
@@ -22,11 +22,11 @@ Status key: NOT_STARTED | IN_PROGRESS | BLOCKED | IMPLEMENTED | TESTED | VERIFIE
 
 ## AI Shopping Assistant
 
-| ID  | Feature                          | Status              | Notes                                            |
-| --- | -------------------------------- | ------------------- | ------------------------------------------------ |
-| F10 | Conversational Product Discovery | IMPLEMENTED (basic) | Assistant page exists; streaming not implemented |
-| F11 | Product Comparison               | NOT_STARTED         | No comparison feature                            |
-| F12 | AI Shopping Actions              | NOT_STARTED         | Tool execution not implemented                   |
+| ID  | Feature                          | Status              | Notes                                                     |
+| --- | -------------------------------- | ------------------- | --------------------------------------------------------- |
+| F10 | Conversational Product Discovery | IMPLEMENTED (basic) | Assistant page exists; streaming not implemented          |
+| F11 | Product Comparison               | IMPLEMENTED         | /compare page with up to 4 products side-by-side          |
+| F12 | AI Shopping Actions              | IMPLEMENTED (basic) | Assistant page with product-grounded Q&A; actions partial |
 
 ## Merchant Dashboard
 
