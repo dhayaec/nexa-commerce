@@ -4,21 +4,21 @@ Status key: NOT_STARTED | IN_PROGRESS | BLOCKED | IMPLEMENTED | TESTED | VERIFIE
 
 ## Customer Storefront
 
-| ID   | Feature                     | Status      | Notes                                                                                                           |
-| ---- | --------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------- |
-| F01  | Homepage                    | IMPLEMENTED | Skeleton loading, EmptyState, featured products                                                                 |
-| F02  | Product Search              | NOT_STARTED | No debounce, no URL state, no keyboard-accessible suggestions                                                   |
-| F03  | Product Listing & Filtering | IMPLEMENTED | Category pills, search, grid, EmptyState                                                                        |
-| F04  | Product Details & Variants  | IMPLEMENTED | ProductDetail with variants, add to cart                                                                        |
-| F05  | Shopping Cart               | IMPLEMENTED | Add/update/remove, totals, empty state                                                                          |
-| F05b | Coupons                     | NOT_STARTED | No coupon validation                                                                                            |
-| F06  | Authentication & Account    | IMPLEMENTED | Register/login/logout/change-password                                                                           |
-| F06b | Address Management          | NOT_STARTED | No addresses API/UI                                                                                             |
-| F06c | Password Reset              | NOT_STARTED | No forgot/reset flow                                                                                            |
-| F07  | Checkout & Orders           | IMPLEMENTED | Server-recalculated totals, stock decrement, transaction                                                        |
-| F08  | Order Tracking              | IMPLEMENTED | Order history, details, own-orders only                                                                         |
-| F08b | Order Cancellation          | NOT_STARTED | No cancellation                                                                                                 |
-| F09  | Wishlist                    | TESTED      | Heart toggle on product cards/detail, /wishlist page, dedupe via unique constraint, unavailable products marked |
+| ID   | Feature                     | Status      | Notes                                                                                                                         |
+| ---- | --------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| F01  | Homepage                    | IMPLEMENTED | Skeleton loading, EmptyState, featured products                                                                               |
+| F02  | Product Search              | TESTED      | Debounced search, URL state for filters, results, EmptyState; keyboard suggestions noted as partial                           |
+| F03  | Product Listing & Filtering | IMPLEMENTED | Category pills, search, grid, EmptyState                                                                                      |
+| F04  | Product Details & Variants  | IMPLEMENTED | ProductDetail with variants, add to cart                                                                                      |
+| F05  | Shopping Cart               | IMPLEMENTED | Add/update/remove, totals, empty state                                                                                        |
+| F05b | Coupons                     | NOT_STARTED | No coupon validation                                                                                                          |
+| F06  | Authentication & Account    | IMPLEMENTED | Register/login/logout/change-password                                                                                         |
+| F06b | Address Management          | NOT_STARTED | No addresses API/UI                                                                                                           |
+| F06c | Password Reset              | NOT_STARTED | No forgot/reset flow                                                                                                          |
+| F07  | Checkout & Orders           | IMPLEMENTED | Server-recalculated totals, stock decrement, transaction                                                                      |
+| F08  | Order Tracking              | IMPLEMENTED | Order history, details, own-orders only                                                                                       |
+| F08b | Order Cancellation          | TESTED      | PATCH /orders/:id/cancel; PENDING/CONFIRMED only, ownership-checked, stock restocked in a transaction; service spec (5 tests) |
+| F09  | Wishlist                    | TESTED      | Heart toggle on product cards/detail, /wishlist page, dedupe via unique constraint, unavailable products marked               |
 
 ## AI Shopping Assistant
 
