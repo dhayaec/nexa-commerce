@@ -11,6 +11,7 @@ import { CartModule } from './cart/cart.module';
 import { OrdersModule } from './orders/orders.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { AddressesModule } from './addresses/addresses.module';
+import { CouponsModule } from './coupons/coupons.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { AddressesModule } from './addresses/addresses.module';
     OrdersModule,
     WishlistModule,
     AddressesModule,
+    CouponsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
