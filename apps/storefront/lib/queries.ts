@@ -1,6 +1,8 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData } from "@tanstack/react-query";
+import { useDebounce } from "@/lib/use-debounce";
 import {
   getProduct,
   listCategories,
@@ -52,6 +54,42 @@ export function useProducts() {
   });
 }
 
+export function useProductSearch(search: string, categoryId?: string) {
+  const debouncedSearch = useDebounce(search, 300);
+  const enabled = typeof window !== "undefined";
+  return useQuery({
+    queryKey: ["products", "search", debouncedSearch, categoryId],
+    enabled,
+    queryFn: async () => {
+      const res = await listProducts({
+        search: debouncedSearch || undefined,
+        categoryId,
+        pageSize: 100,
+      });
+      return res.items.map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        name: p.name,
+        description: p.description,
+        price: Number(p.price),
+        currency: p.currency as "INR",
+        image: p.image,
+        category: p.category.name,
+        categoryId: p.categoryId,
+        rating: Number(p.rating),
+        reviewCount: p.reviewCount,
+        variants: p.variants.map((v) => ({
+          id: v.id,
+          name: v.name,
+          price: Number(v.price),
+          stock: v.stock,
+        })),
+      })) as Product[];
+    },
+    placeholderData: keepPreviousData,
+  });
+}
+
 export function useFeaturedProducts() {
   return useQuery({
     queryKey: ["products", "featured"],
@@ -93,6 +131,19 @@ export function useCategories() {
     queryFn: async () => {
       const cats = await listCategories();
       return ["All", ...cats.map((c) => c.name)];
+    },
+  });
+}
+
+export function useCategoryMap() {
+  return useQuery({
+    queryKey: ["categories", "map"],
+    queryFn: async () => {
+      const cats = await listCategories();
+      return cats.reduce<Record<string, string>>((acc, c) => {
+        acc[c.name] = c.id;
+        return acc;
+      }, {});
     },
   });
 }
