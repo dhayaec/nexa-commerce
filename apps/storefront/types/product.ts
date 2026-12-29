@@ -56,3 +56,33 @@ export type Order = {
   updatedAt: string;
   items: OrderItem[];
 };
+
+export type Address = {
+  id: string;
+  userId: string;
+  label?: string | null;
+  fullName: string;
+  line1: string;
+  line2?: string | null;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+  phone?: string | null;
+  isDefault: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type CreateAddressInput = {
+  label?: string;
+  fullName: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country?: string;
+  phone?: string;
+  isDefault?: boolean;
+};

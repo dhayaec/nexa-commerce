@@ -1,4 +1,10 @@
-import type { Category, Order, Product } from "@/types/product";
+import type {
+  Address,
+  Category,
+  CreateAddressInput,
+  Order,
+  Product,
+} from "@/types/product";
 export type { Order };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";

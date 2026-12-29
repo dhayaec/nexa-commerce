@@ -10,18 +10,7 @@
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
   "permissions": {
-    "allow": [
-      "Bash(pnpm --version)",
-      "Bash(pnpm type-check *)",
-      "Bash(pnpm lint *)",
-      "Bash(pnpm add *)",
-      "Bash(timeout 60 pnpm dev)",
-      "Bash(pnpm build *)",
-      "Bash(npx @nestjs/cli --version)",
-      "Bash(npx prisma *)",
-      "Bash(pnpm prisma *)",
-      "Bash(pnpm config *)",
-      "Bash(pnpm install *)"
-    ]
+    "allow": ["Edit", "Write", "Bash(npm run *)", "Bash(git *)"],
+    "deny": ["Read(./.env)", "Bash(rm -rf *)"]
   }
 }
