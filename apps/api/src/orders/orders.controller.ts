@@ -2,6 +2,7 @@ import {
   Controller,
   Post,
   Get,
+  Patch,
   Param,
   ParseUUIDPipe,
   UseGuards,
@@ -35,5 +36,13 @@ export class OrdersController {
     @Param('id', new ParseUUIDPipe()) id: string,
   ) {
     return this.ordersService.findOne(id, req.user.sub);
+  }
+
+  @Patch(':id/cancel')
+  async cancel(
+    @Request() req: RequestUser,
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ) {
+    return this.ordersService.cancel(id, req.user.sub);
   }
 }

@@ -13,6 +13,7 @@ import {
   clearCart,
   checkout,
   listOrders,
+  cancelOrder,
   createProduct,
   updateProduct,
   deleteProduct,
@@ -162,6 +163,14 @@ export function useOrders(enabled = true) {
     queryKey: ["orders"],
     queryFn: listOrders,
     enabled,
+  });
+}
+
+export function useCancelOrder() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: cancelOrder,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["orders"] }),
   });
 }
 

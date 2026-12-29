@@ -1,12 +1,22 @@
 "use client";
 
-import { EmptyState, Skeleton } from "@/components/ui";
+import { EmptyState, Skeleton, Button } from "@/components/ui";
 import { useAuth } from "@/contexts/auth-context";
-import { useOrders } from "@/lib/queries";
-
+import { useOrders, useCancelOrder } from "@/lib/queries";
 export default function OrdersPage() {
   const { token } = useAuth();
   const { data: orders = [], isLoading, isError } = useOrders(!!token);
+  const cancelOrderMutation = useCancelOrder();
+
+  const handleCancel = async (id: string) => {
+    if (
+      !window.confirm(
+        "Cancel this order? Restocked items will return to inventory.",
+      )
+    )
+      return;
+    await cancelOrderMutation.mutateAsync(id);
+  };
 
   if (!token) {
     return (
@@ -63,6 +73,20 @@ export default function OrdersPage() {
                 <span className="text-xs font-medium px-2 py-1 rounded-full border text-zinc-500 border-zinc-200 dark:text-zinc-400 dark:border-zinc-800 capitalize">
                   {order.status}
                 </span>
+                {(order.status === "PENDING" ||
+                  order.status === "CONFIRMED") && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleCancel(order.id)}
+                    disabled={cancelOrderMutation.isPending}
+                  >
+                    {cancelOrderMutation.isPending
+                      ? "Cancelling..."
+                      : "Cancel order"}
+                  </Button>
+                )}
               </div>
               <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">
                 {new Date(order.createdAt).toLocaleDateString()}

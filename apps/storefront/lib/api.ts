@@ -363,3 +363,9 @@ export async function listOrders(): Promise<Order[]> {
 export async function getOrder(id: string): Promise<Order> {
   return authedRequest<Order>(`${API_BASE}/orders/${id}`);
 }
+
+export async function cancelOrder(id: string): Promise<Order> {
+  return authedRequest<Order>(`${API_BASE}/orders/${id}/cancel`, {
+    method: "PATCH",
+  });
+}

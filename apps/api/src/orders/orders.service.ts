@@ -89,4 +89,34 @@ export class OrdersService {
     if (order.userId !== userId) throw new NotFoundException('Order not found');
     return order;
   }
+
+  async cancel(id: string, userId: string) {
+    const order = await this.prisma.order.findUnique({
+      where: { id },
+      include: { items: { include: { product: true, variant: true } } },
+    });
+    if (!order) throw new NotFoundException('Order not found');
+    if (order.userId !== userId) throw new NotFoundException('Order not found');
+    if (order.status !== 'PENDING' && order.status !== 'CONFIRMED') {
+      throw new BadRequestException('Order cannot be cancelled');
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.order.update({
+        where: { id },
+        data: { status: 'CANCELLED' },
+      });
+
+      for (const item of order.items) {
+        if (item.variantId) {
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+      }
+    });
+
+    return this.findOne(id, userId);
+  }
 }
